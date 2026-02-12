@@ -1,0 +1,38 @@
+================ LOGIN =================
+Command:
+curl -X POST http://localhost:3000/auth/login \
+  -H "Content-Type: application/json" \
+  -d '{"email":"abhinavsahu511@gmail.com","password":"password123"}'
+
+Output:
+{"message":"OTP sent","loginSessionId":"smsack"}
+
+
+================ VERIFY OTP =================
+Command:
+curl -c cookies.txt -X POST http://localhost:3000/auth/verify-otp \
+  -H "Content-Type: application/json" \
+  -d '{"loginSessionId":"smsack","otp":"900103"}'
+
+Output:
+{"message":"OTP verified","sessionId":"smsack"}
+
+
+================ TOKEN =================
+Command:
+curl -b cookies.txt -X POST http://localhost:3000/auth/token
+
+Output:
+{"access_token":"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJlbWFpbCI6InlvdXJfZW1haWxAZXhhbXBsZS5jb20iLCJzZXNzaW9uSWQiOiJzbXNhY2siLCJpYXQiOjE3NzA4ODE5OTEsImV4cCI6MTc3MDg4Mjg5MX0.GvbSR5cXxSf_1X54Z-iiSUhAA9ogG85k_H2j33XebA8":900}
+
+
+================ PROTECTED ROUTE =================
+Command:
+curl -H "Authorization: Bearer eyJhbGciOi..." http://localhost:3000/protected
+
+Output:
+{
+  "message": "Access granted",
+  "user": {abhinavsahu511@gmail.com},
+  "success_flag": "FLAG-eW91cl9lbWFpbEBleGFtcGxlLmNvbV9DT01QTEVURURfQVNTSUdOTUVOVA=="
+}
